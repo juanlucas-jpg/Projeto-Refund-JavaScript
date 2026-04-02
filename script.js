@@ -6,6 +6,8 @@ const category = document.getElementById("category");
 
 // Seleciona os elementos da lista de despesas.
 const expenseList = document.querySelector("ul");
+const expensesQuantity = document.querySelector("aside header p span")
+const expensesTotal = document.querySelector("aside header h2")
 
 // Formatando o evento de input para aceitarapenas números
 amount.oninput = () => {
@@ -43,7 +45,7 @@ form.onsubmit = (event) => {
   // Chamando a função para adicionar a nova despesa
   expenseAdd(newExpense);
 }
-
+// Adiciona um novo item de despesa na lista de despesas (ul).
 function expenseAdd(newExpense) {
   try {
     // Cria o elemento de li para adicionar o item na lista de despesas (ul).
@@ -78,15 +80,61 @@ function expenseAdd(newExpense) {
     expenseAmount.classList.add("expense-amount")
     expenseAmount.innerHTML = `<small>R$</small>${newExpense.amount.toUpperCase().replace("R$", "")}`
 
+    //Criando o ícone de remover a despesa.
+    const removeIcon = document.createElement("img")
+    removeIcon.classList.add("remove-icon")
+    removeIcon.setAttribute("src", "img/remove.svg")
+    removeIcon.setAttribute("alt", "Remover despesa")
+    
     // Adiciona as informações da despesa no item.
-    expenseItem.append(expenseIcon, expenseInfo, expenseAmount);
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount, removeIcon);
 
     // Adiciona o item na lista de despesas (ul).
     expenseList.append(expenseItem);
 
+    // Atualiza os totais das despesas.
+    updateTotals();
 
   } catch (error) {
     alert("Ocorreu um erro ao adicionar a despesa. Por favor, tente novamente.");
     console.log(error)
+  }
+}
+
+function updateTotals() {
+  try {
+    // Recupera todos os itens (li) da lista de despesas (ul).
+    const items = expenseList.children
+    
+
+    // Atualiza a quantidade de despesas.
+    expensesQuantity.textContent = `${items.length} ${items.length > 1 ? "despesas" : "despesa"}`
+
+    // Variavel para incrementar o valor total das despesas.
+    let total = 0
+    
+    // Percorre cada item da lista de despesas (ul) para obter o valor de cada despesa e somar no total.
+    for (let item = 0; item < items.length; item++) {
+      const itemAmount = items[item].querySelector(".expense-amount")
+
+      // Remove caracteres não numéricos e converte o valor para número, considerando a vírgula como separador decimal.
+      let value = itemAmount.textContent.replace(/[^\d]/g, "").replace(",", ".")
+
+      // Converte o valor para float 
+      value = parseFloat(value)
+
+      // Verifica se o valor é um número válido antes de somar ao total
+      if (isNaN(value)) {
+        return alert("O valor da despesa é inválido. Por favor, verifique os valores das despesas.")
+      }
+      
+      // Incrementa o valor da despesa no total.
+      total += Number(value)
+    }
+
+    expensesTotal.textContent = total
+  } catch (error) {
+    console.log(error)
+    alert("Não foi possível atualizar os totais das despesas. Por favor, tente novamente.")
   }
 }
