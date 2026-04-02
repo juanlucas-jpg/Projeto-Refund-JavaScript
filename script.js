@@ -92,6 +92,9 @@ function expenseAdd(newExpense) {
     // Adiciona o item na lista de despesas (ul).
     expenseList.append(expenseItem);
 
+    // Limpa os campos do formulário após adicionar a despesa.
+    formClear();
+
     // Atualiza os totais das despesas.
     updateTotals();
 
@@ -100,7 +103,7 @@ function expenseAdd(newExpense) {
     console.log(error)
   }
 }
-
+// Função para atualizar a quantidade e o total das despesas.
 function updateTotals() {
   try {
     // Recupera todos os itens (li) da lista de despesas (ul).
@@ -150,7 +153,6 @@ function updateTotals() {
     alert("Não foi possível atualizar os totais das despesas. Por favor, tente novamente.")
   }
 }
-
 // Captura o evento de clique na lista de despesas (ul) para remover uma despesa.
 expenseList.addEventListener("click", function(event) {
   // Verifica se o elemento clicado é o ícone de remover a despesa.
@@ -164,3 +166,12 @@ expenseList.addEventListener("click", function(event) {
     // Atualiza os totais das despesas após remover um item.
     updateTotals()
 })
+// Limpa os campos do formulário.
+function formClear() {
+  amount.value = "";
+  expense.value = "";
+  category.value = "";
+
+  // Define o foco de volta para o campo de valor após limpar o formulário.
+  expense.focus();
+} 
