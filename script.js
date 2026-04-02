@@ -118,7 +118,7 @@ function updateTotals() {
       const itemAmount = items[item].querySelector(".expense-amount")
 
       // Remove caracteres não numéricos e converte o valor para número, considerando a vírgula como separador decimal.
-      let value = itemAmount.textContent.replace(/[^\d]/g, "").replace(",", ".")
+      let value = itemAmount.textContent.replace(/[^\d,]/g, "").replace(",", ".")
 
       // Converte o valor para float 
       value = parseFloat(value)
@@ -132,9 +132,35 @@ function updateTotals() {
       total += Number(value)
     }
 
-    expensesTotal.textContent = total
+    // Cria a span para adicionar o R$ formatado
+    const symbolBRL = document.createElement("small")
+    symbolBRL.textContent = "R$"
+
+    // Formata o total como moeda brasileira e remove o símbolo de R$ para exibir apenas o valor formatado.
+    total = formatCurrencyBRL(total).toUpperCase().replace("R$", "")
+
+    // Limpa o conteúdo atual do elemento de total das despesas e adiciona o símbolo de R$ e o valor formatado.
+    expensesTotal.innerHTML = ""
+    
+    // Adiciona o símbolo de R$ e o valor total formatado no elemento de total das despesas.
+    expensesTotal.append(symbolBRL, total)
+
   } catch (error) {
     console.log(error)
     alert("Não foi possível atualizar os totais das despesas. Por favor, tente novamente.")
   }
 }
+
+// Captura o evento de clique na lista de despesas (ul) para remover uma despesa.
+expenseList.addEventListener("click", function(event) {
+  // Verifica se o elemento clicado é o ícone de remover a despesa.
+  if (event.target.classList.contains("remove-icon")) {
+    // Obtem a li pai do elemento clicado, que é o item da despesa a ser removido.
+    const item = event.target.closest(".expense")
+
+    // Remove o item da despesa da lista (ul).
+    item.remove() // 
+  }
+    // Atualiza os totais das despesas após remover um item.
+    updateTotals()
+})
