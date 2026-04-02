@@ -55,11 +55,35 @@ function expenseAdd(newExpense) {
     expenseIcon.setAttribute("src", `img/${newExpense.category_id}.svg`);
     expenseIcon.setAttribute("alt", newExpense.category_name);
 
-    // Adiciona as informações no item da despesa.
+    // Adiciona o ícone no item da despesa.
     expenseItem.append(expenseIcon);
+
+    // Cria a informação da despesa.
+    const expenseInfo = document.createElement("div")
+    expenseInfo.classList.add("expense-info")
+
+    // Cria o nome da despesa.
+    const expenseName = document.createElement("strong")
+    expenseName.textContent = newExpense.expense
+
+    // Cria a categoria da despesa.
+    const expenseCategory = document.createElement("span")
+    expenseCategory.textContent = newExpense.category_name
+
+    // Adiciona nome e categoria na div de informação da despesa.
+    expenseInfo.append(expenseName, expenseCategory)
+
+    // Cria o valor da despesa.
+    const expenseAmount = document.createElement("span")
+    expenseAmount.classList.add("expense-amount")
+    expenseAmount.innerHTML = `<small>R$</small>${newExpense.amount.toUpperCase().replace("R$", "")}`
+
+    // Adiciona as informações da despesa no item.
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount);
 
     // Adiciona o item na lista de despesas (ul).
     expenseList.append(expenseItem);
+
 
   } catch (error) {
     alert("Ocorreu um erro ao adicionar a despesa. Por favor, tente novamente.");
