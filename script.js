@@ -4,7 +4,10 @@ const amount = document.getElementById("amount");
 const expense = document.getElementById("expense");
 const category = document.getElementById("category");
 
-// Formatando o evento de input para aceitar apenas números
+// Seleciona os elementos da lista de despesas.
+const expenseList = document.querySelector("ul");
+
+// Formatando o evento de input para aceitarapenas números
 amount.oninput = () => {
 
   // Obtem o valor atual do campo e remove qualquer caractere que não seja um dígito
@@ -37,6 +40,29 @@ form.onsubmit = (event) => {
     amount: amount.value,
     create_at: new Date(),
   }
+  // Chamando a função para adicionar a nova despesa
+  expenseAdd(newExpense);
+}
 
-  console.log(newExpense)
+function expenseAdd(newExpense) {
+  try {
+    // Cria o elemento de li para adicionar o item na lista de despesas (ul).
+    const expenseItem = document.createElement("li");
+    expenseItem.classList.add("expense");
+    
+    // Cria o ícone da categoria da despesa.
+    const  expenseIcon = document.createElement("img");
+    expenseIcon.setAttribute("src", `img/${newExpense.category_id}.svg`);
+    expenseIcon.setAttribute("alt", newExpense.category_name);
+
+    // Adiciona as informações no item da despesa.
+    expenseItem.append(expenseIcon);
+
+    // Adiciona o item na lista de despesas (ul).
+    expenseList.append(expenseItem);
+
+  } catch (error) {
+    alert("Ocorreu um erro ao adicionar a despesa. Por favor, tente novamente.");
+    console.log(error)
+  }
 }
